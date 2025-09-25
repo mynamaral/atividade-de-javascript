@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .error {
+            border: 2px solid red;
+        }
+        .success {
+            border: 2px solid green;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            width: 200px;
+            margin: auto;
+            margin-top: 50px;
+        }
+        label {
+            margin-top: 10px;
+            font-size: 18px;
+            border-radius: 10%;
+        }
+        input {
+            height: 25px;
+            font-size: 16px;
+            padding: 5px;
+             border-radius: 10%;
+        }
+        button {
+            margin-top: 15px;
+            height: 35px;
+            font-size: 16px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 10%;
+        }
+    </style>
+</head>
+<body>
+    <form action="">
+    <label for="">Nome</label>
+    <input type="text" id="nome">
+    <label for="">Sobrenome</label>
+    <input type="text" id="sobrenome">
+    <label for="">idade</label>
+    <input type="number" id="idade" min="0" >
+    <button id="btn">Enviar</button>
+    </form>
+
+    <script>
+        const nome = document.getElementById('nome');
+        const sobreNome = document.getElementById('sobrenome');
+        const idade = document.getElementById('idade');
+        const btn = document.getElementById('btn');
+
+        btn.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            const minhaPromessa = new Promise((resolve, reject) => {
+                if (nome.value.trim() && sobreNome.value.trim() && idade.value.trim()) {
+                    setTimeout(() =>{
+                   resolve('Formulário enviado!');
+                    }, 2000);
+                } else {
+                    if (!nome.value.trim()){
+                        nome.classList.add('error');
+                        reject('Dados incompletos.');
+                    } 
+                    if (!sobreNome.value.trim()){
+                        sobreNome.classList.add('error');
+                        reject('Dados incompletos.');
+                    } 
+                    if (!idade.value.trim()){
+                        idade.classList.add('error');
+                        reject('Dados incompletos.');
+                    } 
+                }
+            });
+        })
+        minhaPromessa
+        .then((retornoPromessa) => {
+            alert(retornoPromessa);
+            
+        })
+            
+
+    </script>
+</body>
+</html>

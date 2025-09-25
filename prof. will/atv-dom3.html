@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #caixa{
+            width: 300px;
+            height: 300px;
+            border: 1px solid #111;
+        }
+
+        .minhaClass1 {
+            background: pink
+        }
+
+        .minhaClass2 {
+            background: blueviolet;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="caixa">caixa</div>
+    <script>
+        const caixa=document.getElementById("caixa")
+        caixa.addEventListener("mouseover", function() {
+            if (caixa.classList.contains("minhaClass2")) {
+                caixa.classList.remove("minhaClass2")
+            }
+            caixa.classList.add("minhaClass1");
+            caixa.innerText="Mouse está sobre o elemento";
+            console.log(caixa.classList);
+        })
+        
+        caixa.addEventListener("mouseout", function(){
+            caixa.classList.add("minhaClass2");
+        })
+          
+        
+        
+    </script>
+</body>
+</html>

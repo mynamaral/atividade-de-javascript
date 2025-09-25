@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            gap: 10px;
+            font-family: Arial, sans-serif;
+            background-color: #052b2e;
+        }
+        #contador {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: thistle;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        h1 {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Crônometro✨</h1>
+    <div id="contador">0</div>
+    <button id="iniciar">Inicio</button>
+    <button id="parar">Stop</button>
+
+    <script>
+        let count = 0;
+        const contadorDiv = document.getElementById('contador');
+        const iniciarBotao = document.getElementById('iniciar');
+        const pararBotao = document.getElementById('parar');
+        
+
+        const intervalId = setInterval(() => {
+            count++;
+            contadorDiv.innerText = count;
+        }, 1000);
+        // O cronômetro inicia automaticamente, então o botão "Iniciar" pode ser usado para reiniciar
+        iniciarBotao.addEventListener('click', () => {
+            // O cronômetro já está iniciando automaticamente, então este botão pode ser usado para reiniciar
+            count = 0;
+            contadorDiv.innerText = count;
+        });
+
+        pararBotao.addEventListener('click', () => {
+            clearInterval(intervalId);
+        });
+
+    </script>
+
+
+</body>
+</html>

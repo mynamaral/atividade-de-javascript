@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exercicio-barra</title>
+    <style>
+        #barra{
+            width: 400px;
+            height: 50px;
+            border: 2px solid #111;
+            background-color: white;
+            border-radius: 20px;
+
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            background: linear-gradient(to right, #5de0e6,#004aad);
+        }
+        #progress{
+            margin-top: 20px;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px black;
+            width: 100%;
+            text-align: center;
+        }
+        h1{
+            color: white;
+            margin-bottom: 20px;
+        } 
+
+    </style>
+</head>
+<body>
+    <h1>✨Barra de Progresso✨</h1>
+    <div id="barra"></div> 
+
+    <div id="progress">0%</div>
+
+    <script>
+        const barra=document.getElementById("barra")
+        barra.style.width="0px"
+        barra.style.height="50px"
+        barra.style.backgroundColor="blue"
+        
+        let porcentagem = 0;
+        const progress = document.getElementById("progress");
+        function atualizarProgress() {
+
+            porcentagem = porcentagem + 1;
+        if (porcentagem > 100) {
+                porcentagem = 100;
+            }
+            progress.textContent = porcentagem + "%";
+
+
+        }
+       
+        let largura=0
+        const intervalId = setInterval(() => {
+            if(largura>=300){
+                clearInterval(intervalId)
+             }else{
+                largura+=1
+                atualizarProgress();
+                barra.style.width= largura + "%"
+            }
+        }, 100);
+        
+      
+    </script>
+    
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #caixa{
+            width: 300px;
+            height: 300px;
+            border: 1px solid #111;
+        }
+        .tudo-azul{
+            background: blue;
+        }
+    </style>
+</head>
+<body>
+    <button id="btn">Click aqui✨</button>
+    <div id="caixa">caixa</div>
+    <script>
+        const btn=document.getElementById("btn")
+        const caixa=document.getElementById("caixa");
+        btn.addEventListener("click" , function(evento){
+            caixa.classList.add("tudo-azul")
+            caixa.innerText="Novo conteudo";
+        });
+       
+    </script>
+</body>
+</html>
